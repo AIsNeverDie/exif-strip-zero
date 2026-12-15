@@ -1,0 +1,44 @@
+{
+  "name": "exif-strip-zero",
+  "version": "1.0.0",
+  "description": "Zero-dependency, lossless binary EXIF, GPS, XMP & embedded thumbnail stripper for JPEG, PNG, and WebP. Runs in Node.js, CLI, browsers, and n8n.",
+  "main": "dist/ExifRedactEngine.js",
+  "types": "dist/ExifRedactEngine.d.ts",
+  "bin": {
+    "exif-strip": "bin/cli.js"
+  },
+  "files": [
+    "dist/",
+    "bin/",
+    "n8n/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/exif-strip.test.mjs"
+  },
+  "keywords": [
+    "exif",
+    "gps",
+    "metadata",
+    "privacy",
+    "jpeg",
+    "png",
+    "webp",
+    "lossless",
+    "zero-dependency",
+    "n8n-community-node-package"
+  ],
+  "homepage": "https://dropcleandone.com/tools/strip-photo-gps/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIsNeverDie/exif-strip-zero.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AIsNeverDie/exif-strip-zero/issues"
+  },
+  "author": "BrandNew AI Studio (https://dropcleandone.com)",
+  "license": "MIT"
+}
