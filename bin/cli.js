@@ -3,7 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { ExifRedactEngine } = require('../dist/ExifRedactEngine.js');
+const { ExifRedactEngine } = require('../dist/src/ExifRedactEngine.js');
 
 const args = process.argv.slice(2);
 if (args.length === 0 || args.includes('-h') || args.includes('--help')) {

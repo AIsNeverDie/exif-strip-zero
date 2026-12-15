@@ -1,4 +1,6 @@
-import { ExifRedactEngine } from '../dist/ExifRedactEngine';
+import { ExifRedactEngine } from '../src/ExifRedactEngine';
+
+declare const Buffer: { from(data: ArrayBuffer): Uint8Array };
 
 /**
  * n8n Community Node: ExifStrip
@@ -39,8 +41,9 @@ export class ExifStrip {
         returnData.push(items[i]);
         continue;
       }
-      const buffer = await this.helpers.getBinaryDataBuffer(i, prop);
-      const result = engine.stripMetadata(new Uint8Array(buffer));
+      const buffer: Uint8Array = await this.helpers.getBinaryDataBuffer(i, prop);
+      const ab = buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+      const result = engine.stripMetadata(ab);
       const newItem = { ...items[i], binary: { ...items[i].binary } };
       newItem.binary[prop] = await this.helpers.prepareBinaryData(
         Buffer.from(result.cleanedBuffer),

@@ -9,7 +9,7 @@
 
 **零外部依赖、无损二进制图片 EXIF / GPS / XMP / IPTC 与内嵌缩略图抹除库**（支持 JPEG / PNG / WebP）。纯 TypeScript/JS 实现，`< 2ms` 完成切片，无需安装 Perl（`ExifTool`）或 C++ 原生编译依赖（`sharp`/`libvips`），原生支持 Node.js、CLI、浏览器与 **n8n**。
 
-> 由 [Drop & Clean (BrandNew AI Studio)](https://dropcleandone.com/zh-CN/tools/strip-photo-gps/) 构建与维护——100% 浏览器本地运行、零上传的隐私媒体与文档处理套件。
+> 由 [Drop & Clean (BrandNew AI Studio)](https://dropcleandone.com/zh/tools/strip-photo-gps/) 构建与维护——100% 浏览器本地运行、零上传的隐私媒体与文档处理套件。
 
 ## 核心优势
 
@@ -34,7 +34,7 @@ fs.writeFileSync('clean.jpg', result.strippedBytes);
 
 ## 免费浏览器在线版（零上传）
 
-不想装命令行或节点？直接使用 **[Drop & Clean 照片 EXIF & GPS 抹除工具](https://dropcleandone.com/zh-CN/tools/strip-photo-gps/)**，100% 本地浏览器内存运行，0 字节出网。
+不想装命令行或节点？直接使用 **[Drop & Clean 照片 EXIF & GPS 抹除工具](https://dropcleandone.com/zh/tools/strip-photo-gps/)**，100% 本地浏览器内存运行，0 字节出网。
 
 ## 开源协议
 

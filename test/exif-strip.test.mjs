@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ExifRedactEngine } from '../dist/ExifRedactEngine.js';
+import { ExifRedactEngine } from '../dist/src/ExifRedactEngine.js';
 
 test('stripMetadata removes JPEG APP1 (EXIF/GPS) and COM chunks losslessly', () => {
   // Synthetic JPEG: SOI (FF D8) + APP1 (FF E1, len 8) + COM (FF FE, len 6) + SOS/EOI (FF DA 00 02 FF D9)

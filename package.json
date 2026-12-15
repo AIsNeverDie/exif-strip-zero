@@ -1,11 +1,17 @@
 {
   "name": "exif-strip-zero",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency, lossless binary EXIF, GPS, XMP & embedded thumbnail stripper for JPEG, PNG, and WebP. Runs in Node.js, CLI, browsers, and n8n.",
-  "main": "dist/ExifRedactEngine.js",
-  "types": "dist/ExifRedactEngine.d.ts",
+  "main": "dist/src/ExifRedactEngine.js",
+  "types": "dist/src/ExifRedactEngine.d.ts",
   "bin": {
     "exif-strip": "bin/cli.js"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/n8n/ExifStrip.node.js"
+    ]
   },
   "files": [
     "dist/",
