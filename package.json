@@ -23,7 +23,14 @@
   ],
   "scripts": {
     "build": "tsc",
-    "test": "node --test test/exif-strip.test.mjs"
+    "build:chrome": "tsc -p chrome/tsconfig.json && node chrome/icons.mjs && esbuild chrome/popup.ts --bundle --format=esm --target=chrome110 --minify --outfile=chrome/popup.js",
+    "test": "node --test test/exif-strip.test.mjs",
+    "test:chrome": "node --test test/popup.smoke.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^23.11.1",
+    "typescript": "^5.7.2"
   },
   "keywords": [
     "exif",

@@ -46,6 +46,13 @@ npx exif-strip-zero photo.jpg --inspect
 ### n8n Community Node
 Includes [`n8n/ExifStrip.node.ts`](n8n/ExifStrip.node.ts) for self-hosted n8n workflows to strip GPS/camera metadata locally before uploading images to CMS, Notion, or social media.
 
+### Chrome / Edge / Opera Extension (Zero Permissions)
+[`chrome/`](chrome/) holds a Manifest V3 popup that bundles this engine and requests **no permissions and no host permissions**, makes no network calls, and saves a `-clean` copy locally.
+
+- Load unpacked: open `chrome://extensions` → enable Developer mode → Load unpacked → pick `chrome/`
+- Build the bundle + icons: `npm run build:chrome` (then zip the `chrome/` folder for store submission)
+- Real-Chrome smoke test: `npm run test:chrome`
+
 ## Free In-Browser GUI (Zero Upload)
 
 Need to strip GPS & EXIF metadata from photos without installing anything? Try **[Drop & Clean Photo EXIF & GPS Stripper](https://dropcleandone.com/tools/strip-photo-gps/)** — runs 100% in your browser's local RAM with zero server uploads.

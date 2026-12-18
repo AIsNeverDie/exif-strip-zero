@@ -28,9 +28,19 @@ const fs = require('node:fs');
 const { ExifRedactEngine } = require('exif-strip-zero');
 
 const engine = ExifRedactEngine.getInstance();
-const result = engine.stripMetadata(new Uint8Array(fs.readFileSync('photo.jpg')));
-fs.writeFileSync('clean.jpg', result.strippedBytes);
+const buf = fs.readFileSync('photo.jpg');
+const input = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+const result = engine.stripMetadata(input);
+fs.writeFileSync('clean.jpg', new Uint8Array(result.cleanedBuffer));
 ```
+
+## 浏览器扩展（Chrome / Edge / Opera，零权限）
+
+[`chrome/`](chrome/) 目录是一个 Manifest V3 弹出式扩展，内置本引擎，**不声明任何权限与 host 权限**、零网络请求，清洗后本地另存 `-clean` 副本。
+
+- 开发者模式加载：打开 `chrome://extensions` → 开启开发者模式 → 加载已解压的扩展程序 → 选择 `chrome/`
+- 重新打包资源与图标：`npm run build:chrome`（商店上传前将 `chrome/` 目录压缩为 zip）
+- 真实 Chrome 冒烟：`npm run test:chrome`
 
 ## 免费浏览器在线版（零上传）
 
